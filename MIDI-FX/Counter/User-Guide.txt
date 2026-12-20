@@ -1,0 +1,87 @@
+Octobird  /  Euclidean Counter 2.0.0
+MIDI FX for 1010music Bento  •  User guide  •  SDK 1.3.0
+
+INSTALLATION
+
+1. Unzip the package. Copy the counter2 folder from Plugins/Octobird
+   into Plugins/Octobird on your microSD card. Create missing folders.
+   Keep your other plugins in place. The final path should be
+   /Plugins/Octobird/counter2/plugin.elf
+2. Restart Bento. Select Euclidean Counter under Arpeggiator in the
+   track's MIDI FX browser. Each track can use one MIDI FX.
+3. When updating, back up your project first. Bento selects the highest
+   version with the same plugin ID. Check saved settings before saving.
+
+FIRST PATTERN
+
+Set the project to C major and hold C4. Choose Division 1/16, Steps 8,
+Beats 3, Decay 100%, Low Vel 100%, P.Mode Scale, P.Steps 4, Dir Forward,
+Retrig On, Rnd Chnc 0%, Octave 0 and P.Depth 100%. Set Steps 1–4 to
+0, +2, +4 and +7.
+
+Grid      1 2 3 4 5 6 7 8 | 1 2 3 4 5 6 7 8
+Pitch     C4    E4    G4  | C5    C4    E4
+
+The pitch sequence advances once per hit. Four pitches against three
+hits shift the melody each time the rhythm repeats. Turn P.Depth down
+to 50% to hear C4, D4, E4 and G4 instead.
+
+RHYTHM AND VELOCITY  /  CONTROLS 1–8
+
+Division   Sets the grid from 1/4 to 1/32. A dot adds half the duration.
+Steps      Sets the pattern length from 1 to 32 grid positions.
+Beats      Spreads 1–32 hits evenly. Values above Steps fill every position.
+Decay      Sets note duration as 0–100% of the time until the next hit.
+           0% gives a one-sample pulse. At 100%, note-off and the next
+           note-on coincide. The instrument may retrigger its envelope.
+Hold       Off follows note releases. On repeats the last input until
+           a new note arrives or playback stops. If already stopped,
+           switch Hold off to clear a latched note after releasing it.
+Accents    Distributes 0–32 accents across hits. Accents retain input
+           velocity. At zero, Low Vel applies to every hit.
+Offset     Shifts the accents to the right by 0–31 hits.
+Low Vel    Scales unaccented velocity from 0 to 100%. A value of 0%
+           mutes unaccented hits. At 100%, all hits have equal strength.
+
+Each new note restarts the rhythm. With Steps 8, Beats 3, Accents 1,
+Offset 1 and Low Vel 60%, an input velocity of 100 produces 60, 100, 60.
+
+PITCH SEQUENCER  /  CONTROLS 9–16
+
+P.Mode     Semitone counts chromatic semitones. Scale counts steps in
+           the project scale. Zero keeps the input pitch. A value of
+           +1 or -1 moves to the next scale note above or below.
+P.Steps    Selects 1–16 active steps. The default is 4. Muted hits still
+           advance the sequence. Empty grid positions do not.
+Dir        Forward starts at Step 1. Backward starts at the last active
+           step. Random chooses a step per hit and may repeat a step.
+Retrig     On restarts the counter with each note. Off continues across
+           notes and rests.
+Rnd Chnc   Sets the probability of extra pitch variation from 0 to 100%.
+RndPitch   Sets the maximum random shift in either direction, up to 24
+           semitones or 14 scale steps. Zero disables the shift.
+Octave     Adds -3 to +3 octaves after pitch processing.
+P.Depth    Scales programmed steps from 0 to 100%, rounded to the nearest
+           whole interval. Random shifts and Octave remain independent.
+
+PITCH VALUES  /  CONTROLS 17–32
+
+Controls 17–24 set Steps 1–8. Controls 25–32 set Steps 9–16. Each step
+ranges from -24 to +24 semitones. In Scale mode, values beyond ±14 are
+limited to ±14 before depth scaling. The displayed range stays fixed.
+The same scale limit applies to RndPitch. Bento controls screen layout.
+
+With Hold off, up to eight held notes share the rhythm and counter.
+With Hold on, a new input replaces the previous one. Notes received
+at the same instant can form a latched chord.
+
+Output notes outside MIDI 0–127 are skipped.
+
+OPTIONAL DEVELOPER CHECKS
+
+Copy the contents of Source into the Bento SDK 1.3.0 root directory.
+Run the following commands there on Linux.
+
+python3 tools/mpsdk.py test counter2
+python3 tools/mpsdk.py build counter2
+gcc -Iinclude check_counter2.c -lm -o check_counter2 && ./check_counter2

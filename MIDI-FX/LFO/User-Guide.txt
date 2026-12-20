@@ -1,0 +1,84 @@
+Octobird  /  Euclidean LFO 1.1.0
+MIDI FX for 1010music Bento  •  User guide  •  SDK 1.3.0
+
+INSTALLATION
+
+1. Unzip the package. Copy the lfo folder from Plugins/Octobird
+   into Plugins/Octobird on your microSD card. Create missing folders.
+   Keep your other plugins in place. The final path should be
+   /Plugins/Octobird/lfo/plugin.elf
+2. Restart Bento. Select Euclidean LFO under Arpeggiator in the
+   track's MIDI FX browser. Each track can use one MIDI FX.
+3. When updating, back up your project first. Bento selects the highest
+   version with the same plugin ID. Check saved settings before saving.
+
+FIRST PATTERN
+
+Set the project to C major at 120 BPM. Play a short C4 with Hold On.
+Use Division 1/16, Steps 8, Beats 3, Decay 80%, Accents 1, Offset 1 and
+Low Vel 60%. Select P.Mode Scale, Wave Sine, Depth +7, Tempo Synced,
+SyncRate 1/2, Reset On and Random 0%.
+
+At input velocity 100, listen for C4, A4 and C3 on grid positions 1, 4
+and 7 at velocities 60, 100 and 60. Try Free at 0.02 Hz with Reset Off
+for a slow 50-second cycle that continues across incoming notes.
+
+RHYTHM AND VELOCITY  /  CONTROLS 1–8
+
+Division   Sets the grid from 1/4 to 1/32. A dot adds half the duration.
+Steps      Sets the pattern length from 1 to 32 grid positions.
+Beats      Spreads 1–32 hits evenly. Values above Steps fill every position.
+Decay      Sets note duration as 0–100% of the time until the next hit.
+           0% gives a one-sample pulse. At 100%, note-off and the next
+           note-on coincide. The instrument may retrigger its envelope.
+Hold       Off follows note releases. On repeats the last input until
+           a new note arrives or playback stops. If already stopped,
+           switch Hold off to clear a latched note after releasing it.
+Accents    Distributes 0–32 accents across hits. Accents retain input
+           velocity. At zero, Low Vel applies to every hit.
+Offset     Shifts the accents to the right by 0–31 hits.
+Low Vel    Scales unaccented velocity from 0 to 100%. A value of 0%
+           mutes unaccented hits. At 100%, all hits have equal strength.
+
+Each new note restarts the rhythm. With Steps 8, Beats 3, Accents 1,
+Offset 1 and Low Vel 60%, an input velocity of 100 produces 60, 100, 60.
+
+PITCH LFO  /  CONTROLS 9–16
+
+The LFO sets a new pitch at each hit. Pitch stays fixed between hits.
+This is a monophonic sequencer. The latest incoming note takes priority.
+
+P.Mode     Semitone counts chromatic semitones. Scale counts steps in
+           the project scale. Zero preserves the input pitch. Positive
+           and negative steps count from the nearest scale note in
+           the corresponding direction.
+Wave       Rev Saw falls and Saw rises. Triangle, Sine and Square swing
+           above and below zero. Pos Tri, Pos Sine and Pos Square run
+           from zero to one. Random holds a new value for each cycle.
+Depth      Sets modulation up to ±24 semitones or ±14 scale steps.
+           Negative values invert the wave. The display stays at ±24
+           in Scale mode, with an effective limit of ±14.
+Tempo      Select Synced for project tempo or Free for an independent rate.
+SyncRate   In Synced mode, sets the cycle from 8 bars to 1/64 of a bar.
+           T indicates triplet timing. If every hit samples the same
+           pitch, try a different cycle length.
+Free Hz    In Free mode, sets 0.02–2.00 Hz in 0.01 Hz increments.
+           One cycle takes 50 seconds at 0.02 Hz, 1 second at 1 Hz
+           and half a second at 2 Hz. Check older presets above 2 Hz.
+Reset      On restarts the LFO on incoming notes. Off keeps it running
+           through rests. The Random waveform draws a new value on reset.
+Random     Adds an independent random shift to the sampled pitch.
+           The knob sets both probability and maximum range. At 50%,
+           about half the hits shift by 1–12 semitones or 1–7 scale
+           steps in either direction. At 0%, only the LFO sets pitch.
+
+Output notes outside MIDI 0–127 are skipped.
+
+OPTIONAL DEVELOPER CHECKS
+
+Copy the contents of Source into the Bento SDK 1.3.0 root directory.
+Run the following commands there on Linux.
+
+python3 tools/mpsdk.py test lfo
+python3 tools/mpsdk.py build lfo
+gcc -Iinclude test_lfo.c -lm -o test_lfo && ./test_lfo
