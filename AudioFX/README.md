@@ -1,6 +1,6 @@
 # Stereo track inserts by Octobird
 
-Use **Mix** to blend the effect with the dry signal. Start at a low setting and raise it while listening to the track in context.
+For Juno Chorus, Cassette and Euclidean Gate, use **Mix** to blend the effect with the dry signal. Start at a low setting and raise it while listening to the track in context.
 
 ## Juno Chorus
 
@@ -13,3 +13,9 @@ Raise **Wow** for slow pitch drift and **Flutter** for faster fluctuations. **Sp
 ## Euclidean Gate
 
 Start playback with a sustained sound. Set **Division** to 1/16, **Steps** to 8 and **Beats** to 3 to hear three evenly distributed openings across eight sixteenth notes. Choose divisions from 1/4 to 1/32. Steps and Beats range from 1 to 32, with at most one hit per step. **Attack** controls the fade-in, **Hold** keeps the gate open and **Decay** controls the fade-out. The pattern follows song position. Stopping playback returns the signal to dry.
+
+## Monomaker
+
+Choose **Stereo** to route each input independently with **Left Pan** and **Right Pan**. The defaults (−100 and +100) preserve the stereo image. At 0, each output receives half of that input.
+
+All other modes ignore pan and send the same signal to both outputs. **Left** and **Right** isolate one input. **Mid** averages the channels, **Side** takes half their difference and **Stereo Sum** adds them. Choose Mid for matching channels. Stereo Sum can raise the level by 6 dB. Reduce **Output** before summing hot signals or panning both inputs to one side. There is no limiter. Output ranges from −90 to +12 dB and defaults to 0 dB.
