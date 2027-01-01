@@ -1,0 +1,53 @@
+AcidLines 1.2.0 | Octobird | ARM release
+Target: 1010music Bento 1.7.7 Beta, Plugin SDK 1.3.0
+SDK 1.3.0 tests passed. Hardware validation pending.
+
+Back up projects. Merge Plugins into the microSD root, preserving other plugins.
+Restart Bento and select MIDI FX > Arpeggiator > AcidLines.
+
+Play a note to start. The latest note sets the base pitch. With Hold off,
+releasing the latest note returns to the previous held key (16 keys max).
+Hold latches the last note until replaced, Hold is disabled after release,
+or the transport stops. If already stopped, switch Hold off to end a latch.
+
+Each clock division advances all three rows, including rests. Each row
+loops independently. There is no hit counter or overall sequence length.
+1-8 Pitch: +/-24 semitones or +/-14 project scale degrees (display +/-24).
+Scale snaps the input to the nearest scale note first, preferring the lower
+note on ties. An empty mask uses chromatic steps. Out-of-range notes rest.
+9-16 Gate: Rest, 25%, 50% (default), 75%, Tie. Tie overlaps a different
+next note by 5 ms. Enable mono legato glide on the receiving synth.
+Identical tied notes sustain without a new velocity. Rest ends a tie.
+17-24 Accent: Off (default) preserves input velocity. On applies Accent.
+25-27 P.Steps, G.Steps, A.Steps: Random, 1-8 each, default 8.
+Turn fully left past 1 for Random. Each random row independently shuffles
+positions 1-8 and uses each exactly once before shuffling again. Rests
+still advance all rows. Equal values can recur, and the last position of
+one round may be first in the next. Switching between Random and a fixed
+length restarts that row. Retrig On starts fresh shuffles on retrigger.
+Retrig Off preserves the remaining order. A full plugin reset reproduces
+the initial random sequence.
+28 Division: quarter through 32nd including dotted values, default 1/16.
+29 Hold: Off by default.
+30 Retrig: On restarts all rows on key changes. Off changes pitch on the
+next grid step during playback and resumes at the next position after silence.
+31 P.Mode: Semitone (default) or Scale.
+32 Accent: 0-100%, default 100%. Adds the selected percentage of the
+distance from input velocity to 127, rounded to the nearest MIDI value.
+Input 80 gives 80 at 0%, 104 at 50%, and 127 at 100%.
+Upgrade from 1.0.0: back up projects first. Low Vel is retired. Its value
+does not transfer to Accent. Previously muted unaccented steps now sound.
+Use Rest for silence. Check the mix and Accent setting in saved projects.
+
+Try lengths 5/4/3, pitches 0 0 7 12 3, gates 50% Tie 25% Rest,
+accents On Off Off. The pattern repeats after 60 divisions.
+
+Testing: from Source run clang -O2 -Imock check.c -o check && ./check
+The mock is for desktop checks only. For SDK tests copy acidlines/ and
+check.c into the SDK root, never mock/. Run:
+  cc -Iinclude check.c -o check && ./check
+  python3 tools/mpsdk.py test acidlines
+  python3 tools/mpsdk.py build acidlines
+After successful validation place plugin.elf in Plugins/Octobird/acidlines/
+on microSD, restart and select MIDI FX > Arpeggiator > AcidLines.
+Verify encoder grouping, glide, Hold, note changes and stop on hardware.
